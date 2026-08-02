@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Getting Started — Expense Platform Walkthrough</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap');
+
+  :root{
+    --ink:#16211C;
+    --paper:#EEF0EA;
+    --card:#FFFFFF;
+    --ledger:#3F6E5B;
+    --ledger-soft:#E4ECE6;
+    --amber:#C98A2B;
+    --amber-soft:#F6E9D3;
+    --line: #D8DBD1;
+    --muted:#5B6660;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    max-width:920px;
+    margin:0 auto;
+    padding:40px 24px 64px;
+  }
+  header{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:16px;
+    margin-bottom:28px;
+    flex-wrap:wrap;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--ledger);
+    font-weight:700;
+    margin:0 0 6px;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(26px,4vw,36px);
+    margin:0;
+    line-height:1.12;
+  }
+  .company{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    color:var(--muted);
+    text-align:right;
+  }
+
+  /* progress ledger */
+  .ledger-track{
+    display:flex;
+    gap:6px;
+    margin:28px 0 24px;
+    overflow-x:auto;
+    padding-bottom:4px;
+  }
+  .tab{
+    flex:1;
+    min-width:78px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:10px 8px;
+    text-align:center;
+    cursor:pointer;
+    transition:all .2s ease;
+  }
+  .tab .num{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    color:var(--muted);
+    display:block;
+    margin-bottom:3px;
+  }
+  .tab .label{
+    font-size:11.5px;
+    font-weight:600;
+    line-height:1.25;
+  }
+  .tab.done{ background:var(--ledger-soft); border-color:var(--ledger); }
+  .tab.done .num{ color:var(--ledger); }
+  .tab.active{
+    background:var(--ink);
+    border-color:var(--ink);
+  }
+  .tab.active .num, .tab.active .label{ color:var(--paper); }
+
+  /* stage */
+  .stage{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:0;
+    overflow:hidden;
+    box-shadow:0 1px 2px rgba(22,33,28,.04);
+  }
+  .stage-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 26px;
+    border-bottom:1px solid var(--line);
+  }
+  .stage-head .step-title{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:20px;
+  }
+  .step-count{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--muted);
+  }
+  .stage-body{
+    padding:30px 26px 26px;
+    min-height:300px;
+  }
+
+  /* mock screen elements */
+  .mock{
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:#FBFBF9;
+    padding:22px;
+    position:relative;
+  }
+  .mock-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:10px 0;
+    border-bottom:1px dashed var(--line);
+    font-size:14px;
+  }
+  .mock-row:last-child{ border-bottom:none; }
+  .field{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:9px 12px;
+    font-size:13.5px;
+    color:var(--ink);
+    min-width:160px;
+  }
+  .toggle{
+    width:38px; height:22px; border-radius:999px;
+    background:var(--line);
+    position:relative;
+    flex-shrink:0;
+  }
+  .toggle.on{ background:var(--ledger); }
+  .toggle::after{
+    content:'';
+    position:absolute; top:2px; left:2px;
+    width:18px; height:18px; border-radius:50%;
+    background:#fff;
+    transition:left .2s ease;
+  }
+  .toggle.on::after{ left:18px; }
+
+  .btn{
+    display:inline-block;
+    font-family:'IBM Plex Sans', sans-serif;
+    font-weight:600;
+    font-size:14px;
+    padding:10px 18px;
+    border-radius:8px;
+    border:none;
+    cursor:pointer;
+  }
+  .btn-primary{ background:var(--ink); color:var(--paper); }
+  .btn-ghost{ background:transparent; color:var(--ink); border:1px solid var(--line); }
+
+  /* spotlight */
+  .spot{
+    position:relative;
+    border-radius:8px;
+    outline:2px solid var(--amber);
+    box-shadow:0 0 0 4px var(--amber-soft);
+  }
+  .callout{
+    margin-top:14px;
+    background:var(--amber-soft);
+    border:1px solid var(--amber);
+    border-radius:10px;
+    padding:14px 16px;
+    font-size:13.5px;
+    line-height:1.5;
+    position:relative;
+  }
+  .callout::before{
+    content:'';
+    position:absolute;
+    top:-8px; left:28px;
+    width:14px; height:14px;
+    background:var(--amber-soft);
+    border-left:1px solid var(--amber);
+    border-top:1px solid var(--amber);
+    transform:rotate(45deg);
+  }
+  .callout .tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--amber);
+    font-weight:700;
+    display:block;
+    margin-bottom:4px;
+  }
+
+  footer.nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:16px 26px;
+    border-top:1px solid var(--line);
+    background:var(--paper);
+  }
+  .why{
+    font-size:12px;
+    color:var(--muted);
+  }
+
+  .done-screen{
+    text-align:center;
+    padding:40px 10px;
+  }
+  .done-screen .check{
+    width:56px;height:56px;border-radius:50%;
+    background:var(--ledger); color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 18px; font-size:26px;
+  }
+
+  @media (max-width:600px){
+    .tab .label{ display:none; }
+    .stage-body{ padding:22px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <p class="eyebrow">In-App Guided Walkthrough · Simulation</p>
+      <h1>Getting Started with Your Expense Platform</h1>
+    </div>
+    <div class="company">FOOTHILL CAPITAL<br>New Hire Onboarding</div>
+  </header>
+
+  <div class="ledger-track" id="track"></div>
+
+  <div class="stage">
+    <div class="stage-head">
+      <div class="step-title" id="stepTitle"></div>
+      <div class="step-count" id="stepCount"></div>
+    </div>
+    <div class="stage-body" id="stageBody"></div>
+    <footer class="nav">
+      <button class="btn btn-ghost" id="backBtn">Back</button>
+      <span class="why" id="whyNote"></span>
+      <button class="btn btn-primary" id="nextBtn">Next</button>
+    </footer>
+  </div>
+
+</div>
+
+<script>
+const steps = [
+  {
+    title: "Accept Your Invitation",
+    render: () => `
+      <div class="mock">
+        <div class="mock-row"><span>From: Foothill Capital · Finance Ops</span><span style="color:var(--muted)">Today</span></div>
+        <div class="mock-row"><span>Subject: Welcome — set up your account</span></div>
+        <div style="margin-top:16px; display:flex; justify-content:flex-end;">
+          <button class="btn btn-primary spot">Accept Invite</button>
+        </div>
+      </div>
+      <div class="callout">
+        <span class="tag">Why this matters</span>
+        Clicking Accept Invite creates your account and links it to Foothill's single sign-on — you'll use the same login as every other work tool from here on.
+      </div>`
+  },
+  {
+    title: "Secure Your Account",
+    render: () => `
+      <div class="mock">
+        <div class="mock-row"><span>Sign in method</span><span style="font-weight:600">Single Sign-On</span></div>
+        <div class="mock-row"><span>Multi-factor authentication</span><span class="spot" style="padding:4px 10px; border-radius:6px; font-weight:600; background:var(--ledger-soft); color:var(--ledger);">Set up →</span></div>
+      </div>
+      <div class="callout">
+        <span class="tag">Why this matters</span>
+        MFA protects your card and reimbursement details. Keep your phone nearby — you'll need it for a confirmation code.
+      </div>`
+  },
+  {
+    title: "Set Up Your Card",
+    render: () => `
+      <div class="mock">
+        <div class="mock-row"><span>What will this card be used for?</span></div>
+        <div class="mock-row"><input class="field spot" value="Your Name — Limit" readonly style="width:100%"></div>
+        <div class="mock-row"><span>Monthly limit</span><span class="field">$5,000</span></div>
+      </div>
+      <div class="callout">
+        <span class="tag">Why this matters</span>
+        This is usually prefilled correctly. If the limit looks wrong, don't change it yourself — flag it to Finance Ops and they'll adjust it.
+      </div>`
+  },
+  {
+    title: "Verify Your Details",
+    render: () => `
+      <div class="mock">
+        <div class="mock-row"><span>Shipping address for your card</span><span class="field spot">123 Main St, Redwood City</span></div>
+        <div class="mock-row"><span>Phone number</span><span class="field">(•••) •••-0142</span></div>
+      </div>
+      <div class="callout">
+        <span class="tag">Why this matters</span>
+        Your physical card ships here — double-check it now, since re-shipping later takes about a week.
+      </div>`
+  },
+  {
+    title: "Connect Your Bank Account",
+    render: () => `
+      <div class="mock">
+        <div class="mock-row"><span>Settings → Banking</span></div>
+        <div class="mock-row"><button class="btn btn-ghost spot">+ Add personal bank account</button></div>
+        <div class="mock-row"><span style="color:var(--muted)">Or enter routing / account number manually</span></div>
+      </div>
+      <div class="callout">
+        <span class="tag">Why this matters</span>
+        This is how reimbursements actually reach you. Either path may prompt one more identity check — keep your phone handy.
+      </div>`
+  },
+  {
+    title: "Set a Delegate (Optional)",
+    render: () => `
+      <div class="mock">
+        <div class="mock-row"><span>Delegate</span><span class="field spot">Not set</span></div>
+        <div class="mock-row"><span>Assistant</span><span class="field">Not set</span></div>
+      </div>
+      <div class="callout">
+        <span class="tag">Why this matters</span>
+        A delegate can approve expenses while you're out; an assistant can submit them for you. Completely fine to leave both blank for now.
+      </div>`
+  },
+  {
+    title: "Turn On Automations",
+    render: () => `
+      <div class="mock">
+        <div class="mock-row"><span>Gmail &amp; Calendar</span><span class="toggle on spot"></span></div>
+        <div class="mock-row"><span>Uber / Lyft</span><span class="toggle on"></span></div>
+        <div class="mock-row"><span>Mobile app</span><span style="font-weight:600; color:var(--ledger);">Add to your phone →</span></div>
+      </div>
+      <div class="callout">
+        <span class="tag">Why this matters</span>
+        Automations auto-capture receipts as they come in, so you're not hunting for them at month-end. Worth turning on now, not later.
+      </div>`
+  },
+  {
+    title: "You're All Set",
+    isDone:true,
+    render: () => `
+      <div class="done-screen">
+        <div class="check">✓</div>
+        <div style="font-family:'Fraunces',serif; font-weight:600; font-size:22px; margin-bottom:8px;">Account ready to go</div>
+        <div style="color:var(--muted); font-size:14px; max-width:380px; margin:0 auto;">
+          Questions along the way? Reach out to the Finance Operations team — that's what they're there for.
+        </div>
+      </div>`
+  }
+];
+
+let current = 0;
+
+function renderTrack(){
+  const track = document.getElementById('track');
+  track.innerHTML = steps.map((s,i)=>{
+    let cls = 'tab';
+    if(i < current) cls += ' done';
+    if(i === current) cls += ' active';
+    return `<div class="${cls}" data-i="${i}">
+              <span class="num">${String(i+1).padStart(2,'0')}</span>
+              <span class="label">${s.title}</span>
+            </div>`;
+  }).join('');
+  [...track.children].forEach(el=>{
+    el.addEventListener('click', ()=>{ current = parseInt(el.dataset.i); render(); });
+  });
+}
+
+function render(){
+  const step = steps[current];
+  document.getElementById('stepTitle').textContent = step.title;
+  document.getElementById('stepCount').textContent = `Step ${current+1} of ${steps.length}`;
+  document.getElementById('stageBody').innerHTML = step.render();
+  document.getElementById('backBtn').style.visibility = current===0 ? 'hidden' : 'visible';
+  document.getElementById('nextBtn').textContent = current===steps.length-1 ? 'Restart' : 'Next';
+  document.getElementById('whyNote').textContent = step.isDone ? '' : 'Highlighted element = what the learner clicks next';
+  renderTrack();
+}
+
+document.getElementById('backBtn').addEventListener('click', ()=>{
+  if(current>0){ current--; render(); }
+});
+document.getElementById('nextBtn').addEventListener('click', ()=>{
+  if(current===steps.length-1){ current=0; } else { current++; }
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
