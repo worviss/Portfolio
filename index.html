@@ -32,7 +32,6 @@
     font-size: 16px;
   }
 
-  /* HEADER */
   header {
     background: var(--navy);
     color: var(--white);
@@ -108,7 +107,6 @@
 
   .contact-item { display: flex; align-items: center; gap: 6px; }
 
-  /* NAV */
   nav {
     background: var(--white);
     border-bottom: 1px solid var(--border);
@@ -142,14 +140,12 @@
     border-bottom-color: var(--gold);
   }
 
-  /* MAIN */
   main {
     max-width: 860px;
     margin: 0 auto;
     padding: 3rem 2rem;
   }
 
-  /* SECTION */
   .section { margin-bottom: 3.5rem; }
 
   .section-header {
@@ -176,7 +172,6 @@
     border-radius: 20px;
   }
 
-  /* CARDS */
   .cards { display: flex; flex-direction: column; gap: 16px; }
 
   .card {
@@ -275,7 +270,6 @@
 
   .card-link svg { width: 14px; height: 14px; flex-shrink: 0; }
 
-  /* TOOLS SECTION */
   .tools-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -301,7 +295,6 @@
     flex-shrink: 0;
   }
 
-  /* FOOTER */
   footer {
     background: var(--navy);
     color: rgba(255,255,255,0.5);
@@ -350,6 +343,7 @@
 
 <nav>
   <div class="nav-inner">
+    <a href="#finance">Finance</a>
     <a href="#elearning">eLearning</a>
     <a href="#interactive">Interactive</a>
     <a href="#film">Film</a>
@@ -358,6 +352,54 @@
 </nav>
 
 <main>
+
+  <!-- FINANCE -->
+  <section class="section" id="finance">
+    <div class="section-header">
+      <h2 class="section-title">Blended Learning Program</h2>
+      <span class="section-count">4-part program · Interactive Sim + Wayground + Job Aid</span>
+    </div>
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-badge badge-green">💳</div>
+          <div class="card-meta">
+            <div class="card-title">Expense Onboarding: Foothill Capital</div>
+            <div class="card-type">Interactive Simulation + Wayground (Lesson &amp; Practice) + Job Aid &nbsp;·&nbsp; Blended Financial Systems Training</div>
+          </div>
+        </div>
+        <p class="card-desc">A four-part onboarding program that takes new hires from "logging in for the first time" to "coding an expense correctly without help." Combines an in-app guided-walkthrough simulation for system setup, a short Wayground lesson teaching the policy fundamentals, a Wayground practice round applying that knowledge, and a one-page job aid for ongoing reference — mirroring how organizations actually sequence financial-systems training rather than relying on a single module.</p>
+        <div class="card-tags">
+          <span class="tag">In-app guidance design</span>
+          <span class="tag">Wayground (Lesson &amp; Assessment)</span>
+          <span class="tag">Instructor-led &amp; self-paced delivery</span>
+          <span class="tag">Job aid design</span>
+          <span class="tag">Systems onboarding</span>
+          <span class="tag">Blended learning</span>
+        </div>
+        <div class="card-links">
+          <a class="card-link" href="https://worviss.github.io/Portfolio/expense-onboarding-walkthrough.html" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            View walkthrough simulation
+          </a>
+          <a class="card-link" href="https://wayground.com/join?gc=27673510" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Take the lesson
+          </a>
+          <a class="card-link" href="https://wayground.com/join?gc=35810726" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Try the practice quiz
+          </a>
+          <a class="card-link" href="https://worviss.github.io/Portfolio/Expense_Coding_Quick_Reference.pdf" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            View job aid
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
 
   <!-- eLEARNING -->
   <section class="section" id="elearning">
