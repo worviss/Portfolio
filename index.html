@@ -7,7 +7,6 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   :root {
     --navy: #1a2744;
     --navy-light: #2d3f6e;
@@ -21,9 +20,7 @@
     --white: #ffffff;
     --border: rgba(26,39,68,0.12);
   }
-
   html { scroll-behavior: smooth; }
-
   body {
     font-family: 'DM Sans', sans-serif;
     background: var(--cream);
@@ -31,7 +28,6 @@
     line-height: 1.6;
     font-size: 16px;
   }
-
   header {
     background: var(--navy);
     color: var(--white);
@@ -39,7 +35,6 @@
     position: relative;
     overflow: hidden;
   }
-
   header::before {
     content: '';
     position: absolute;
@@ -48,7 +43,6 @@
     border-radius: 50%;
     background: rgba(200,146,42,0.12);
   }
-
   header::after {
     content: '';
     position: absolute;
@@ -57,14 +51,12 @@
     border-radius: 50%;
     background: rgba(200,146,42,0.08);
   }
-
   .header-inner {
     max-width: 860px;
     margin: 0 auto;
     position: relative;
     z-index: 1;
   }
-
   .header-eyebrow {
     font-size: 11px;
     font-weight: 500;
@@ -73,7 +65,6 @@
     color: var(--gold-light);
     margin-bottom: 12px;
   }
-
   h1 {
     font-family: 'DM Serif Display', serif;
     font-size: clamp(2.2rem, 5vw, 3.2rem);
@@ -81,7 +72,6 @@
     line-height: 1.15;
     margin-bottom: 1rem;
   }
-
   .header-desc {
     font-size: 16px;
     color: rgba(255,255,255,0.72);
@@ -89,7 +79,6 @@
     line-height: 1.7;
     margin-bottom: 1.5rem;
   }
-
   .header-contact {
     display: flex;
     flex-wrap: wrap;
@@ -97,16 +86,12 @@
     font-size: 13px;
     color: rgba(255,255,255,0.55);
   }
-
   .header-contact a {
     color: rgba(255,255,255,0.55);
     text-decoration: none;
   }
-
   .header-contact a:hover { color: var(--gold-light); }
-
   .contact-item { display: flex; align-items: center; gap: 6px; }
-
   nav {
     background: var(--white);
     border-bottom: 1px solid var(--border);
@@ -114,7 +99,6 @@
     top: 0;
     z-index: 100;
   }
-
   .nav-inner {
     max-width: 860px;
     margin: 0 auto;
@@ -123,7 +107,6 @@
     gap: 0;
     overflow-x: auto;
   }
-
   .nav-inner a {
     font-size: 13px;
     font-weight: 500;
@@ -134,20 +117,16 @@
     border-bottom: 2px solid transparent;
     transition: color 0.2s, border-color 0.2s;
   }
-
   .nav-inner a:hover {
     color: var(--navy);
     border-bottom-color: var(--gold);
   }
-
   main {
     max-width: 860px;
     margin: 0 auto;
     padding: 3rem 2rem;
   }
-
   .section { margin-bottom: 3.5rem; }
-
   .section-header {
     display: flex;
     align-items: baseline;
@@ -156,14 +135,12 @@
     padding-bottom: 10px;
     border-bottom: 1px solid var(--border);
   }
-
   .section-title {
     font-family: 'DM Serif Display', serif;
     font-size: 1.4rem;
     font-weight: 400;
     color: var(--navy);
   }
-
   .section-count {
     font-size: 12px;
     color: var(--text-light);
@@ -171,9 +148,7 @@
     padding: 2px 10px;
     border-radius: 20px;
   }
-
   .cards { display: flex; flex-direction: column; gap: 16px; }
-
   .card {
     background: var(--white);
     border: 1px solid var(--border);
@@ -181,16 +156,13 @@
     padding: 1.5rem;
     transition: box-shadow 0.2s;
   }
-
   .card:hover { box-shadow: 0 4px 20px rgba(26,39,68,0.08); }
-
   .card-top {
     display: flex;
     align-items: flex-start;
     gap: 14px;
     margin-bottom: 12px;
   }
-
   .card-badge {
     width: 40px; height: 40px;
     border-radius: 10px;
@@ -198,15 +170,12 @@
     font-size: 18px;
     flex-shrink: 0;
   }
-
   .badge-blue { background: #e8f0fb; }
   .badge-green { background: #e6f4ec; }
   .badge-amber { background: #fdf3e3; }
   .badge-purple { background: #f0ecfa; }
   .badge-teal { background: #e3f5f2; }
-
   .card-meta { flex: 1; }
-
   .card-title {
     font-size: 15px;
     font-weight: 500;
@@ -214,26 +183,22 @@
     margin-bottom: 3px;
     line-height: 1.3;
   }
-
   .card-type {
     font-size: 12px;
     color: var(--text-light);
   }
-
   .card-desc {
     font-size: 14px;
     color: var(--text-mid);
     line-height: 1.65;
     margin-bottom: 14px;
   }
-
   .card-tags {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
     margin-bottom: 14px;
   }
-
   .tag {
     font-size: 11px;
     padding: 3px 10px;
@@ -242,13 +207,11 @@
     color: var(--text-mid);
     border: 1px solid rgba(26,39,68,0.08);
   }
-
   .card-links {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
   }
-
   .card-link {
     display: inline-flex;
     align-items: center;
@@ -262,20 +225,16 @@
     border-radius: 6px;
     transition: background 0.15s, color 0.15s;
   }
-
   .card-link:hover {
     background: var(--navy);
     color: var(--white);
   }
-
   .card-link svg { width: 14px; height: 14px; flex-shrink: 0; }
-
   .tools-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
     gap: 10px;
   }
-
   .tool-item {
     background: var(--white);
     border: 1px solid var(--border);
@@ -288,13 +247,11 @@
     align-items: center;
     gap: 8px;
   }
-
   .tool-dot {
     width: 7px; height: 7px;
     border-radius: 50%;
     flex-shrink: 0;
   }
-
   footer {
     background: var(--navy);
     color: rgba(255,255,255,0.5);
@@ -303,9 +260,7 @@
     font-size: 13px;
     margin-top: 4rem;
   }
-
   footer a { color: var(--gold-light); text-decoration: none; }
-
   @media (max-width: 600px) {
     header { padding: 2.5rem 1.25rem 2rem; }
     main { padding: 2rem 1.25rem; }
@@ -314,7 +269,6 @@
 </style>
 </head>
 <body>
-
 <header>
   <div class="header-inner">
     <div class="header-eyebrow">Learning Design Portfolio</div>
@@ -340,19 +294,17 @@
     </div>
   </div>
 </header>
-
 <nav>
   <div class="nav-inner">
     <a href="#finance">Finance</a>
     <a href="#elearning">eLearning</a>
+    <a href="#lms">LMS</a>
     <a href="#interactive">Interactive</a>
     <a href="#film">Film</a>
     <a href="#tools">Tools</a>
   </div>
 </nav>
-
 <main>
-
   <!-- FINANCE -->
   <section class="section" id="finance">
     <div class="section-header">
@@ -360,7 +312,6 @@
       <span class="section-count">4-part program · Interactive Sim + Wayground + Job Aid</span>
     </div>
     <div class="cards">
-
       <div class="card">
         <div class="card-top">
           <div class="card-badge badge-green">💳</div>
@@ -397,10 +348,8 @@
           </a>
         </div>
       </div>
-
     </div>
   </section>
-
   <!-- eLEARNING -->
   <section class="section" id="elearning">
     <div class="section-header">
@@ -408,7 +357,6 @@
       <span class="section-count">3 modules · Articulate 360</span>
     </div>
     <div class="cards">
-
       <div class="card">
         <div class="card-top">
           <div class="card-badge badge-blue">🚀</div>
@@ -432,7 +380,6 @@
           </a>
         </div>
       </div>
-
       <div class="card">
         <div class="card-top">
           <div class="card-badge badge-green">📖</div>
@@ -457,7 +404,6 @@
           </a>
         </div>
       </div>
-
       <div class="card">
         <div class="card-top">
           <div class="card-badge badge-amber">🤖</div>
@@ -482,10 +428,46 @@
           </a>
         </div>
       </div>
-
     </div>
   </section>
-
+  <!-- LMS -->
+  <section class="section" id="lms">
+    <div class="section-header">
+      <h2 class="section-title">TalentLMS Courses</h2>
+      <span class="section-count">4 courses · 24 content units · TalentLMS</span>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-top">
+          <div class="card-badge badge-teal">🎓</div>
+          <div class="card-meta">
+            <div class="card-title">Brightloop L&amp;D Portfolio: 4-Course TalentLMS Build</div>
+            <div class="card-type">TalentLMS &nbsp;·&nbsp; Onboarding, Compliance &amp; Safety, Sales &amp; Product, Leadership Development</div>
+          </div>
+        </div>
+        <p class="card-desc">Designed and built four distinct courses inside TalentLMS for a fictional company (Brightloop), each demonstrating a different set of platform features and instructional design approaches — sequential onboarding, visual-first compliance training, applied sales practice with an instructor-graded assignment, and a sectioned leadership program with reflective surveys, branching scenarios, and live instructor-led coaching.</p>
+        <div class="card-tags">
+          <span class="tag">Course &amp; category architecture</span>
+          <span class="tag">Custom visual design</span>
+          <span class="tag">Branching scenarios</span>
+          <span class="tag">SBI feedback framework</span>
+          <span class="tag">Instructor-graded assignments</span>
+          <span class="tag">Portal branding &amp; administration</span>
+        </div>
+        <div class="card-links">
+          <a class="card-link" href="https://worviss.talentlms.com/plus/catalog" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            View course catalog
+          </a>
+          <a class="card-link" href="brightloop-lms-portfolio.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Read the case study
+          </a>
+        </div>
+        <p style="font-size:12px; color:var(--text-light); margin-top:10px;">Demo login to explore course content: <code style="background:var(--cream-dark); padding:2px 6px; border-radius:4px; color:var(--navy);">DemoUser</code> / <code style="background:var(--cream-dark); padding:2px 6px; border-radius:4px; color:var(--navy);">DemoUser321</code></p>
+      </div>
+    </div>
+  </section>
   <!-- INTERACTIVE -->
   <section class="section" id="interactive">
     <div class="section-header">
@@ -493,7 +475,6 @@
       <span class="section-count">2 experiences · Google Slides + Stop Animation</span>
     </div>
     <div class="cards">
-
       <div class="card">
         <div class="card-top">
           <div class="card-badge badge-purple">🏛️</div>
@@ -519,7 +500,6 @@
           </a>
         </div>
       </div>
-
       <div class="card">
         <div class="card-top">
           <div class="card-badge badge-teal">🦁</div>
@@ -545,10 +525,8 @@
           </a>
         </div>
       </div>
-
     </div>
   </section>
-
   <!-- FILM -->
   <section class="section" id="film">
     <div class="section-header">
@@ -556,7 +534,6 @@
       <span class="section-count">2 films · MidPen Media Center, April 2025</span>
     </div>
     <div class="cards">
-
       <div class="card">
         <div class="card-top">
           <div class="card-badge badge-blue">🎬</div>
@@ -586,10 +563,8 @@
           </a>
         </div>
       </div>
-
     </div>
   </section>
-
   <!-- TOOLS -->
   <section class="section" id="tools">
     <div class="section-header">
@@ -612,12 +587,9 @@
       <div class="tool-item"><div class="tool-dot" style="background:#2d8cff"></div>Zoom</div>
     </div>
   </section>
-
 </main>
-
 <footer>
   <p>Windy Orviss &nbsp;·&nbsp; <a href="mailto:worviss@gmail.com">worviss@gmail.com</a> &nbsp;·&nbsp; (805) 570-7350 &nbsp;·&nbsp; Redwood City, CA</p>
 </footer>
-
 </body>
 </html>
