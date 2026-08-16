@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brightloop L&amp;D Portfolio Project — Windy Orviss</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #1a2744;
+    --navy-light: #2d3f6e;
+    --gold: #c8922a;
+    --gold-light: #e8b84b;
+    --cream: #faf8f3;
+    --cream-dark: #f0ece0;
+    --text: #1a1a1a;
+    --text-mid: #4a4a4a;
+    --text-light: #7a7a7a;
+    --white: #ffffff;
+    --border: rgba(26,39,68,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+
+  header {
+    background: var(--navy);
+    color: var(--white);
+    padding: 3.5rem 2rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(200,146,42,0.12);
+  }
+
+  .header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    margin-bottom: 1.5rem;
+  }
+  .back-link:hover { color: var(--gold-light); }
+
+  .header-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+
+  .header-desc {
+    font-size: 16px;
+    color: rgba(255,255,255,0.72);
+    max-width: 620px;
+    line-height: 1.7;
+  }
+
+  .stats-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    margin-top: 1.75rem;
+  }
+
+  .stat { }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem;
+    color: var(--gold-light);
+  }
+  .stat-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.55);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  nav.subnav {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+
+  .nav-inner a {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-light);
+    text-decoration: none;
+    padding: 14px 16px;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .nav-inner a:hover {
+    color: var(--navy);
+    border-bottom-color: var(--gold);
+  }
+
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+  }
+
+  .intro-block {
+    margin-bottom: 3rem;
+    font-size: 14.5px;
+    color: var(--text-mid);
+    max-width: 700px;
+  }
+  .intro-block p { margin-bottom: 0.9rem; }
+
+  .course-section {
+    margin-bottom: 4rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .course-section:last-of-type { border-bottom: none; }
+
+  .course-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 1rem;
+  }
+
+  .course-badge {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 19px;
+    flex-shrink: 0;
+  }
+
+  .badge-blue { background: #e8f0fb; }
+  .badge-green { background: #e6f4ec; }
+  .badge-amber { background: #fdf3e3; }
+  .badge-purple { background: #f0ecfa; }
+
+  .course-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    color: var(--navy);
+    margin-bottom: 2px;
+  }
+
+  .course-focus {
+    font-size: 13px;
+    color: var(--text-light);
+    font-style: italic;
+  }
+
+  h3.subhead {
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    margin: 1.5rem 0 0.6rem;
+  }
+
+  .structure-list {
+    list-style: none;
+    font-size: 14px;
+    color: var(--text-mid);
+  }
+  .structure-list li {
+    padding: 6px 0 6px 18px;
+    position: relative;
+    border-bottom: 1px dashed var(--border);
+  }
+  .structure-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+  }
+  .structure-list li:last-child { border-bottom: none; }
+
+  .notable-box {
+    background: var(--cream-dark);
+    border-left: 3px solid var(--gold);
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 13.5px;
+    color: var(--text-mid);
+    margin-top: 1rem;
+  }
+  .notable-box strong { color: var(--navy); }
+
+  .rationale {
+    font-size: 14.5px;
+    color: var(--text-mid);
+    line-height: 1.7;
+  }
+
+  .placeholder-shot {
+    border: 2px dashed var(--border);
+    border-radius: 8px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    color: var(--text-light);
+    font-size: 13px;
+    background: var(--cream-dark);
+    margin-top: 1rem;
+  }
+  .placeholder-shot strong { display: block; color: var(--text-mid); margin-bottom: 4px; font-size: 13px; }
+
+  .skills-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin-top: 0.5rem;
+  }
+  .skills-table th {
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-light);
+    padding: 8px 12px 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .skills-table td {
+    padding: 10px 12px 10px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-mid);
+    vertical-align: top;
+  }
+  .skills-table td:first-child {
+    color: var(--navy);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 1.25rem;
+  }
+  .cta-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--navy);
+    text-decoration: none;
+    padding: 7px 16px;
+    border: 1px solid var(--navy);
+    border-radius: 6px;
+  }
+  .cta-link:hover { background: var(--navy); color: var(--white); }
+
+  .demo-note {
+    font-size: 12.5px;
+    color: var(--text-light);
+    margin-top: 10px;
+  }
+  .demo-note code {
+    background: var(--cream-dark);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--navy);
+    font-family: monospace;
+  }
+
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 2rem;
+    font-size: 13px;
+    margin-top: 2rem;
+  }
+  footer a { color: var(--gold-light); text-decoration: none; }
+
+  @media (max-width: 600px) {
+    header { padding: 2.25rem 1.25rem 1.75rem; }
+    main { padding: 2rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="back-link" href="index.html">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      Back to portfolio
+    </a>
+    <div class="header-eyebrow">Case Study · TalentLMS Build</div>
+    <h1>Brightloop L&amp;D Portfolio Project</h1>
+    <p class="header-desc">Four TalentLMS courses designed and built from scratch for a fictional company (Brightloop), each demonstrating a different set of platform features and instructional design approaches — so the portfolio shows range rather than repetition.</p>
+    <div class="stats-row">
+      <div class="stat"><div class="stat-num">4</div><div class="stat-label">Courses Built</div></div>
+      <div class="stat"><div class="stat-num">24</div><div class="stat-label">Content Units</div></div>
+      <div class="stat"><div class="stat-num">6</div><div class="stat-label">Question Formats</div></div>
+      <div class="stat"><div class="stat-num">4</div><div class="stat-label">Custom Visuals</div></div>
+    </div>
+  </div>
+</header>
+
+<nav class="subnav">
+  <div class="nav-inner">
+    <a href="#overview">Overview</a>
+    <a href="#onboarding">Onboarding</a>
+    <a href="#compliance">Compliance &amp; Safety</a>
+    <a href="#sales">Sales &amp; Product</a>
+    <a href="#leadership">Leadership</a>
+    <a href="#skills">Skills Demonstrated</a>
+  </div>
+</nav>
+
+<main>
+
+  <section class="intro-block" id="overview">
+    <p>This project involved designing and building four distinct courses inside TalentLMS, each targeting a training category commonly requested in Learning &amp; Development job postings: onboarding, compliance/safety, sales/product training, and leadership development. Rather than using one repeated template, each course was deliberately built to demonstrate a different set of TalentLMS features and instructional design approaches.</p>
+    <p>Content types used across the project: Text, Image/Infographic, Test, Assignment, Survey, and Instructor-led Training. Question formats used: Multiple choice, Fill-the-gaps, Ordering, Match the pairs, Likert scale, and Free text. Branding included a custom logo, portal accent color, and consistent course descriptions.</p>
+    <p><em>Brightloop is a fictional company created for this portfolio project to avoid any real-company NDA or IP conflicts.</em></p>
+    <div class="cta-row">
+      <a class="cta-link" href="https://worviss.talentlms.com" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        View the live TalentLMS portal
+      </a>
+      <a class="cta-link" href="https://worviss.talentlms.com/plus/catalog" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        Browse the course catalog
+      </a>
+    </div>
+    <p class="demo-note">Reviewers can browse the catalog without an account. To explore the actual course content — quizzes, scenarios, and visuals — sign in with the demo account: username <code>DemoUser</code>, password <code>DemoUser321</code>.</p>
+  </section>
+
+  <!-- COURSE 1: ONBOARDING -->
+  <section class="course-section" id="onboarding">
+    <div class="course-header">
+      <div class="course-badge badge-blue">👋</div>
+      <div>
+        <div class="course-title">Brightloop New Hire Onboarding</div>
+        <div class="course-focus">Clean, information-transfer training — the baseline course establishing content quality and platform fundamentals.</div>
+      </div>
+    </div>
+
+    <h3 class="subhead">Structure</h3>
+    <ul class="structure-list">
+      <li>Welcome to Brightloop (culture, values, company overview)</li>
+      <li>Company Policies &amp; Benefits (time off, benefits, code of conduct, expenses)</li>
+      <li>Tools &amp; Systems Setup (accounts, IT support, equipment)</li>
+      <li>Your First-Week Tasks (day-by-day checklist)</li>
+      <li>Knowledge Check — 5-question multiple choice quiz, 80% pass threshold, retakes allowed</li>
+    </ul>
+
+    <div class="notable-box"><strong>Notable:</strong> Completion certificate configured; sequential unit ordering enforced; validated end-to-end with a live third-party learner test.</div>
+
+    <h3 class="subhead">Design rationale</h3>
+    <p class="rationale">This course intentionally kept the structure simple and linear — sequential unit ordering plus a single knowledge check — to establish clean information-transfer fundamentals before layering on more complex assessment and interaction patterns in the later courses. An 80% pass threshold with retakes reflects a common real-world onboarding pattern: confirm comprehension without treating a first-week quiz as high-stakes.</p>
+
+    <div class="placeholder-shot"><strong>Screenshot placeholder</strong>Add a screenshot of the course outline or a completed knowledge check here.</div>
+  </section>
+
+  <!-- COURSE 2: COMPLIANCE & SAFETY -->
+  <section class="course-section" id="compliance">
+    <div class="course-header">
+      <div class="course-badge badge-green">🛡️</div>
+      <div>
+        <div class="course-title">Brightloop Compliance &amp; Safety Training</div>
+        <div class="course-focus">Visual-first design and assessment variety, reflecting how real compliance training blends reference material with varied testing formats.</div>
+      </div>
+    </div>
+
+    <h3 class="subhead">Structure</h3>
+    <ul class="structure-list">
+      <li>Why This Training Matters (intro and rationale)</li>
+      <li>Workplace Safety Basics — includes a custom 4-panel safety infographic</li>
+      <li>Data Privacy &amp; Security Compliance — includes a custom data-flow/access diagram and GDPR basics</li>
+      <li>Reporting Incidents &amp; Concerns — includes a custom 4-step process diagram</li>
+      <li>Compliance Knowledge Check — mixed formats: ordering, fill-the-gaps, match the pairs, multiple choice</li>
+    </ul>
+
+    <div class="notable-box"><strong>Notable:</strong> Three original custom-designed visuals; validated with a live third-party learner test confirming all question formats scored correctly.</div>
+
+    <h3 class="subhead">Design rationale</h3>
+    <p class="rationale">Compliance training often lives or dies on whether people actually engage with the reference material, so this course leans on custom visuals — a 4-panel safety infographic, a data-flow/access diagram, and a 4-step incident-reporting diagram — instead of dense paragraphs. Pairing that with four distinct question formats mirrors how real compliance testing varies format to check different types of knowledge: sequence (ordering), recall (fill-the-gaps), association (match-the-pairs), and applied judgment (multiple choice).</p>
+
+    <div class="placeholder-shot"><strong>Screenshot placeholder</strong>Add the safety infographic, data-flow diagram, or incident-reporting flow here.</div>
+  </section>
+
+  <!-- COURSE 3: SALES & PRODUCT -->
+  <section class="course-section" id="sales">
+    <div class="course-header">
+      <div class="course-badge badge-amber">💼</div>
+      <div>
+        <div class="course-title">Brightloop Sales &amp; Product Training</div>
+        <div class="course-focus">Applied practice over passive reading — introduces a graded-by-manager Assignment and a role-play script alongside a quick-reference visual.</div>
+      </div>
+    </div>
+
+    <h3 class="subhead">Structure</h3>
+    <ul class="structure-list">
+      <li>Meet the Product (features, tiers, target customers)</li>
+      <li>Understanding Your Customer — 3 buyer personas with pain points and messaging</li>
+      <li>Objection Handling — includes a custom 5-objection quick-reference card and a full role-play script</li>
+      <li>Pricing &amp; Packaging (tiers, discount approval thresholds, escalation guidance)</li>
+      <li>Objection-Handling Practice — written Assignment, reviewed and accepted by instructor</li>
+      <li>Sales Knowledge Check — mixed formats: multiple choice, fill-the-gaps, ordering, match the pairs</li>
+    </ul>
+
+    <div class="notable-box"><strong>Notable:</strong> First use of the Assignment content type, configured for text-only submission with instructor review as the completion gate.</div>
+
+    <h3 class="subhead">Design rationale</h3>
+    <p class="rationale">Sales training fails when it's all product facts and no practice, so this course pairs reference material — buyer personas and a 5-objection quick-reference card — with a full role-play script and a written, instructor-graded Assignment as the completion gate. Requiring an actual submission that a manager reviews and accepts, rather than a passive click-through, mirrors how sales enablement is actually graded in the field.</p>
+
+    <div class="placeholder-shot"><strong>Screenshot placeholder</strong>Add the objection quick-reference card or a sample Assignment submission here.</div>
+  </section>
+
+  <!-- COURSE 4: LEADERSHIP -->
+  <section class="course-section" id="leadership">
+    <div class="course-header">
+      <div class="course-badge badge-purple">🧭</div>
+      <div>
+        <div class="course-title">Brightloop Leadership &amp; People Management Essentials</div>
+        <div class="course-focus">The most structurally advanced course — organized into four formal Sections and using content types not seen elsewhere in the portfolio.</div>
+      </div>
+    </div>
+
+    <h3 class="subhead">Structure (organized into 4 Sections)</h3>
+    <ul class="structure-list">
+      <li><strong>Section 1 — Knowing Yourself as a Leader:</strong> Your Leadership Style (text); Self-Awareness Reflection (Survey — multiple choice, Likert scale, free text; no right/wrong answers)</li>
+      <li><strong>Section 2 — Core People Skills:</strong> Giving Effective Feedback (SBI framework + branching "what would you do" scenario); Delegation Done Right</li>
+      <li><strong>Section 3 — Handling Hard Moments:</strong> Navigating Difficult Conversations (branching scenario); 1:1 Coaching Session (live, scheduled Instructor-led Training)</li>
+      <li><strong>Section 4 — Knowledge Check:</strong> 5 scenario-based multiple choice questions testing judgment, not recall</li>
+    </ul>
+
+    <div class="notable-box"><strong>Notable:</strong> Only course in the portfolio using Sections, Survey, and Instructor-led Training — deliberately built to round out demonstrated feature coverage.</div>
+
+    <h3 class="subhead">Design rationale</h3>
+    <p class="rationale">Leadership development is the hardest of the four topics to teach through static content, so this course is the most structurally ambitious: a no-right-answer reflective Survey for self-awareness, the SBI (Situation-Behavior-Impact) feedback framework, two branching "what would you do" scenarios, and a live, scheduled 1:1 coaching session. Ending on scenario-based judgment questions rather than recall questions reflects that leadership assessment should test decision-making, not memorization.</p>
+
+    <div class="placeholder-shot"><strong>Screenshot placeholder</strong>Add a Section view, the branching scenario, or the Survey unit here.</div>
+  </section>
+
+  <section id="skills">
+    <h3 class="subhead" style="margin-top:0;">Skills Demonstrated</h3>
+    <table class="skills-table">
+      <tr><th>Area</th><th>Details</th></tr>
+      <tr><td>Instructional design</td><td>Learning objectives, module sequencing, scenario-based learning, SBI feedback framework, branching "what would you do" exercises</td></tr>
+      <tr><td>Assessment design</td><td>6 distinct question formats across 3 quizzes; passing thresholds; retake logic; instructor-graded assignments</td></tr>
+      <tr><td>Content variety</td><td>Text, custom visual design, reflective surveys, live instructor-led sessions — matched to what each topic actually needed</td></tr>
+      <tr><td>LMS administration</td><td>Course/category setup, portal branding, user management, enrollment, completion rules, certificates, reporting</td></tr>
+      <tr><td>Visual/graphic design</td><td>4 custom-built infographics and diagrams, plus a full portal brand identity (logo, color palette)</td></tr>
+      <tr><td>QA / validation</td><td>Every course tested end-to-end with a live learner account before being considered complete</td></tr>
+    </table>
+  </section>
+
+</main>
+
+<footer>
+  <p>Windy Orviss &nbsp;·&nbsp; <a href="mailto:worviss@gmail.com">worviss@gmail.com</a> &nbsp;·&nbsp; <a href="index.html">Back to portfolio</a></p>
+</footer>
+
+</body>
+</html>
