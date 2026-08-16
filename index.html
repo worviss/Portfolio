@@ -3,11 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Brightloop L&amp;D Portfolio Project — Windy Orviss</title>
+<title>Windy Orviss — Learning Design Portfolio</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   :root {
     --navy: #1a2744;
     --navy-light: #2d3f6e;
@@ -21,9 +20,7 @@
     --white: #ffffff;
     --border: rgba(26,39,68,0.12);
   }
-
   html { scroll-behavior: smooth; }
-
   body {
     font-family: 'DM Sans', sans-serif;
     background: var(--cream);
@@ -31,15 +28,13 @@
     line-height: 1.6;
     font-size: 16px;
   }
-
   header {
     background: var(--navy);
     color: var(--white);
-    padding: 3.5rem 2rem 2.5rem;
+    padding: 4rem 2rem 3rem;
     position: relative;
     overflow: hidden;
   }
-
   header::before {
     content: '';
     position: absolute;
@@ -48,25 +43,20 @@
     border-radius: 50%;
     background: rgba(200,146,42,0.12);
   }
-
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 10%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(200,146,42,0.08);
+  }
   .header-inner {
     max-width: 860px;
     margin: 0 auto;
     position: relative;
     z-index: 1;
   }
-
-  .back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 13px;
-    color: rgba(255,255,255,0.6);
-    text-decoration: none;
-    margin-bottom: 1.5rem;
-  }
-  .back-link:hover { color: var(--gold-light); }
-
   .header-eyebrow {
     font-size: 11px;
     font-weight: 500;
@@ -75,50 +65,40 @@
     color: var(--gold-light);
     margin-bottom: 12px;
   }
-
   h1 {
     font-family: 'DM Serif Display', serif;
-    font-size: clamp(2rem, 5vw, 2.8rem);
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
     font-weight: 400;
     line-height: 1.15;
     margin-bottom: 1rem;
   }
-
   .header-desc {
     font-size: 16px;
     color: rgba(255,255,255,0.72);
-    max-width: 620px;
+    max-width: 560px;
     line-height: 1.7;
+    margin-bottom: 1.5rem;
   }
-
-  .stats-row {
+  .header-contact {
     display: flex;
     flex-wrap: wrap;
-    gap: 28px;
-    margin-top: 1.75rem;
-  }
-
-  .stat { }
-  .stat-num {
-    font-family: 'DM Serif Display', serif;
-    font-size: 1.6rem;
-    color: var(--gold-light);
-  }
-  .stat-label {
-    font-size: 11px;
+    gap: 20px;
+    font-size: 13px;
     color: rgba(255,255,255,0.55);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
   }
-
-  nav.subnav {
+  .header-contact a {
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+  }
+  .header-contact a:hover { color: var(--gold-light); }
+  .contact-item { display: flex; align-items: center; gap: 6px; }
+  nav {
     background: var(--white);
     border-bottom: 1px solid var(--border);
     position: sticky;
     top: 0;
     z-index: 100;
   }
-
   .nav-inner {
     max-width: 860px;
     margin: 0 auto;
@@ -127,7 +107,6 @@
     gap: 0;
     overflow-x: auto;
   }
-
   .nav-inner a {
     font-size: 13px;
     font-weight: 500;
@@ -138,156 +117,102 @@
     border-bottom: 2px solid transparent;
     transition: color 0.2s, border-color 0.2s;
   }
-
   .nav-inner a:hover {
     color: var(--navy);
     border-bottom-color: var(--gold);
   }
-
   main {
     max-width: 860px;
     margin: 0 auto;
     padding: 3rem 2rem;
   }
-
-  .intro-block {
-    margin-bottom: 3rem;
-    font-size: 14.5px;
-    color: var(--text-mid);
-    max-width: 700px;
-  }
-  .intro-block p { margin-bottom: 0.9rem; }
-
-  .course-section {
-    margin-bottom: 4rem;
-    padding-bottom: 3rem;
+  .section { margin-bottom: 3.5rem; }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 1.5rem;
+    padding-bottom: 10px;
     border-bottom: 1px solid var(--border);
   }
-  .course-section:last-of-type { border-bottom: none; }
-
-  .course-header {
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--navy);
+  }
+  .section-count {
+    font-size: 12px;
+    color: var(--text-light);
+    background: var(--cream-dark);
+    padding: 2px 10px;
+    border-radius: 20px;
+  }
+  .cards { display: flex; flex-direction: column; gap: 16px; }
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: box-shadow 0.2s;
+  }
+  .card:hover { box-shadow: 0 4px 20px rgba(26,39,68,0.08); }
+  .card-top {
     display: flex;
     align-items: flex-start;
     gap: 14px;
-    margin-bottom: 1rem;
+    margin-bottom: 12px;
   }
-
-  .course-badge {
-    width: 42px; height: 42px;
+  .card-badge {
+    width: 40px; height: 40px;
     border-radius: 10px;
     display: flex; align-items: center; justify-content: center;
-    font-size: 19px;
+    font-size: 18px;
     flex-shrink: 0;
   }
-
   .badge-blue { background: #e8f0fb; }
   .badge-green { background: #e6f4ec; }
   .badge-amber { background: #fdf3e3; }
   .badge-purple { background: #f0ecfa; }
-
-  .course-title {
-    font-family: 'DM Serif Display', serif;
-    font-size: 1.3rem;
-    color: var(--navy);
-    margin-bottom: 2px;
-  }
-
-  .course-focus {
-    font-size: 13px;
-    color: var(--text-light);
-    font-style: italic;
-  }
-
-  h3.subhead {
-    font-size: 12px;
+  .badge-teal { background: #e3f5f2; }
+  .card-meta { flex: 1; }
+  .card-title {
+    font-size: 15px;
     font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--gold);
-    margin: 1.5rem 0 0.6rem;
+    color: var(--navy);
+    margin-bottom: 3px;
+    line-height: 1.3;
   }
-
-  .structure-list {
-    list-style: none;
+  .card-type {
+    font-size: 12px;
+    color: var(--text-light);
+  }
+  .card-desc {
     font-size: 14px;
     color: var(--text-mid);
+    line-height: 1.65;
+    margin-bottom: 14px;
   }
-  .structure-list li {
-    padding: 6px 0 6px 18px;
-    position: relative;
-    border-bottom: 1px dashed var(--border);
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
   }
-  .structure-list li::before {
-    content: '—';
-    position: absolute;
-    left: 0;
-    color: var(--gold);
-  }
-  .structure-list li:last-child { border-bottom: none; }
-
-  .notable-box {
-    background: var(--cream-dark);
-    border-left: 3px solid var(--gold);
-    border-radius: 6px;
-    padding: 12px 16px;
-    font-size: 13.5px;
-    color: var(--text-mid);
-    margin-top: 1rem;
-  }
-  .notable-box strong { color: var(--navy); }
-
-  .rationale {
-    font-size: 14.5px;
-    color: var(--text-mid);
-    line-height: 1.7;
-  }
-
-  .placeholder-shot {
-    border: 2px dashed var(--border);
-    border-radius: 8px;
-    padding: 2rem 1.5rem;
-    text-align: center;
-    color: var(--text-light);
-    font-size: 13px;
-    background: var(--cream-dark);
-    margin-top: 1rem;
-  }
-  .placeholder-shot strong { display: block; color: var(--text-mid); margin-bottom: 4px; font-size: 13px; }
-
-  .skills-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13.5px;
-    margin-top: 0.5rem;
-  }
-  .skills-table th {
-    text-align: left;
+  .tag {
     font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--text-light);
-    padding: 8px 12px 8px 0;
-    border-bottom: 1px solid var(--border);
-  }
-  .skills-table td {
-    padding: 10px 12px 10px 0;
-    border-bottom: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: var(--cream-dark);
     color: var(--text-mid);
-    vertical-align: top;
+    border: 1px solid rgba(26,39,68,0.08);
   }
-  .skills-table td:first-child {
-    color: var(--navy);
-    font-weight: 500;
-    white-space: nowrap;
-  }
-
-  .cta-row {
+  .card-links {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    margin-top: 1.25rem;
   }
-  .cta-link {
+  .card-link {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -298,214 +223,373 @@
     padding: 7px 16px;
     border: 1px solid var(--navy);
     border-radius: 6px;
+    transition: background 0.15s, color 0.15s;
   }
-  .cta-link:hover { background: var(--navy); color: var(--white); }
-
-  .demo-note {
-    font-size: 12.5px;
-    color: var(--text-light);
-    margin-top: 10px;
+  .card-link:hover {
+    background: var(--navy);
+    color: var(--white);
   }
-  .demo-note code {
-    background: var(--cream-dark);
-    padding: 2px 6px;
-    border-radius: 4px;
+  .card-link svg { width: 14px; height: 14px; flex-shrink: 0; }
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+  }
+  .tool-item {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 13px;
+    font-weight: 500;
     color: var(--navy);
-    font-family: monospace;
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
-
+  .tool-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
   footer {
     background: var(--navy);
     color: rgba(255,255,255,0.5);
     text-align: center;
     padding: 2rem;
     font-size: 13px;
-    margin-top: 2rem;
+    margin-top: 4rem;
   }
   footer a { color: var(--gold-light); text-decoration: none; }
-
   @media (max-width: 600px) {
-    header { padding: 2.25rem 1.25rem 1.75rem; }
+    header { padding: 2.5rem 1.25rem 2rem; }
     main { padding: 2rem 1.25rem; }
+    .card { padding: 1.25rem; }
   }
 </style>
 </head>
 <body>
-
 <header>
   <div class="header-inner">
-    <a class="back-link" href="index.html">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-      Back to portfolio
-    </a>
-    <div class="header-eyebrow">Case Study · TalentLMS Build</div>
-    <h1>Brightloop L&amp;D Portfolio Project</h1>
-    <p class="header-desc">Four TalentLMS courses designed and built from scratch for a fictional company (Brightloop), each demonstrating a different set of platform features and instructional design approaches — so the portfolio shows range rather than repetition.</p>
-    <div class="stats-row">
-      <div class="stat"><div class="stat-num">4</div><div class="stat-label">Courses Built</div></div>
-      <div class="stat"><div class="stat-num">24</div><div class="stat-label">Content Units</div></div>
-      <div class="stat"><div class="stat-num">6</div><div class="stat-label">Question Formats</div></div>
-      <div class="stat"><div class="stat-num">4</div><div class="stat-label">Custom Visuals</div></div>
+    <div class="header-eyebrow">Learning Design Portfolio</div>
+    <h1>Windy Orviss</h1>
+    <p class="header-desc">AI-native learning designer with 20+ years building eLearning modules, interactive digital experiences, video production programs, and modular curriculum systems that drive measurable behavior change.</p>
+    <div class="header-contact">
+      <span class="contact-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+        <a href="mailto:worviss@gmail.com">worviss@gmail.com</a>
+      </span>
+      <span class="contact-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.19 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.1 1.11h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.81a16 16 0 0 0 5.36 5.36l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        (805) 570-7350
+      </span>
+      <span class="contact-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 6.5C17.5 3.46 15.04 1 12 1S6.5 3.46 6.5 6.5c0 4.5 5.5 12 5.5 12s5.5-7.5 5.5-12z"/><circle cx="12" cy="6.5" r="2.5"/></svg>
+        Redwood City, CA
+      </span>
+      <span class="contact-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        <a href="https://linkedin.com/in/windy-orviss-7675b4349" target="_blank">linkedin.com/in/windy-orviss-7675b4349</a>
+      </span>
     </div>
   </div>
 </header>
-
-<nav class="subnav">
+<nav>
   <div class="nav-inner">
-    <a href="#overview">Overview</a>
-    <a href="#onboarding">Onboarding</a>
-    <a href="#compliance">Compliance &amp; Safety</a>
-    <a href="#sales">Sales &amp; Product</a>
-    <a href="#leadership">Leadership</a>
-    <a href="#skills">Skills Demonstrated</a>
+    <a href="#finance">Finance</a>
+    <a href="#elearning">eLearning</a>
+    <a href="#lms">LMS</a>
+    <a href="#interactive">Interactive</a>
+    <a href="#film">Film</a>
+    <a href="#tools">Tools</a>
   </div>
 </nav>
-
 <main>
-
-  <section class="intro-block" id="overview">
-    <p>This project involved designing and building four distinct courses inside TalentLMS, each targeting a training category commonly requested in Learning &amp; Development job postings: onboarding, compliance/safety, sales/product training, and leadership development. Rather than using one repeated template, each course was deliberately built to demonstrate a different set of TalentLMS features and instructional design approaches.</p>
-    <p>Content types used across the project: Text, Image/Infographic, Test, Assignment, Survey, and Instructor-led Training. Question formats used: Multiple choice, Fill-the-gaps, Ordering, Match the pairs, Likert scale, and Free text. Branding included a custom logo, portal accent color, and consistent course descriptions.</p>
-    <p><em>Brightloop is a fictional company created for this portfolio project to avoid any real-company NDA or IP conflicts.</em></p>
-    <div class="cta-row">
-      <a class="cta-link" href="https://worviss.talentlms.com" target="_blank">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-        View the live TalentLMS portal
-      </a>
-      <a class="cta-link" href="https://worviss.talentlms.com/plus/catalog" target="_blank">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-        Browse the course catalog
-      </a>
+  <!-- FINANCE -->
+  <section class="section" id="finance">
+    <div class="section-header">
+      <h2 class="section-title">Blended Learning Program</h2>
+      <span class="section-count">4-part program · Interactive Sim + Wayground + Job Aid</span>
     </div>
-    <p class="demo-note">Reviewers can browse the catalog without an account. To explore the actual course content — quizzes, scenarios, and visuals — sign in with the demo account: username <code>DemoUser</code>, password <code>DemoUser321</code>.</p>
-  </section>
-
-  <!-- COURSE 1: ONBOARDING -->
-  <section class="course-section" id="onboarding">
-    <div class="course-header">
-      <div class="course-badge badge-blue">👋</div>
-      <div>
-        <div class="course-title">Brightloop New Hire Onboarding</div>
-        <div class="course-focus">Clean, information-transfer training — the baseline course establishing content quality and platform fundamentals.</div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-top">
+          <div class="card-badge badge-green">💳</div>
+          <div class="card-meta">
+            <div class="card-title">Expense Onboarding: Foothill Capital</div>
+            <div class="card-type">Interactive Simulation + Wayground (Lesson &amp; Practice) + Job Aid &nbsp;·&nbsp; Blended Financial Systems Training</div>
+          </div>
+        </div>
+        <p class="card-desc">A four-part onboarding program that takes new hires from "logging in for the first time" to "coding an expense correctly without help." Combines an in-app guided-walkthrough simulation for system setup, a short Wayground lesson teaching the policy fundamentals, a Wayground practice round applying that knowledge, and a one-page job aid for ongoing reference — mirroring how organizations actually sequence financial-systems training rather than relying on a single module.</p>
+        <div class="card-tags">
+          <span class="tag">In-app guidance design</span>
+          <span class="tag">Wayground (Lesson &amp; Assessment)</span>
+          <span class="tag">Instructor-led &amp; self-paced delivery</span>
+          <span class="tag">Job aid design</span>
+          <span class="tag">Systems onboarding</span>
+          <span class="tag">Blended learning</span>
+        </div>
+        <div class="card-links">
+          <a class="card-link" href="https://worviss.github.io/Portfolio/expense-onboarding-walkthrough.html" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            View walkthrough simulation
+          </a>
+          <a class="card-link" href="https://wayground.com/join?gc=27673510" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Take the lesson
+          </a>
+         <a class="card-link" href="https://wayground.com/join?gc=34743718" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Try the practice quiz
+          </a>
+          <a class="card-link" href="https://worviss.github.io/Portfolio/Expense_Coding_Quick_Reference.pdf" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            View job aid
+          </a>
+        </div>
       </div>
     </div>
-
-    <h3 class="subhead">Structure</h3>
-    <ul class="structure-list">
-      <li>Welcome to Brightloop (culture, values, company overview)</li>
-      <li>Company Policies &amp; Benefits (time off, benefits, code of conduct, expenses)</li>
-      <li>Tools &amp; Systems Setup (accounts, IT support, equipment)</li>
-      <li>Your First-Week Tasks (day-by-day checklist)</li>
-      <li>Knowledge Check — 5-question multiple choice quiz, 80% pass threshold, retakes allowed</li>
-    </ul>
-
-    <div class="notable-box"><strong>Notable:</strong> Completion certificate configured; sequential unit ordering enforced; validated end-to-end with a live third-party learner test.</div>
-
-    <h3 class="subhead">Design rationale</h3>
-    <p class="rationale">This course intentionally kept the structure simple and linear — sequential unit ordering plus a single knowledge check — to establish clean information-transfer fundamentals before layering on more complex assessment and interaction patterns in the later courses. An 80% pass threshold with retakes reflects a common real-world onboarding pattern: confirm comprehension without treating a first-week quiz as high-stakes.</p>
-
-    <div class="placeholder-shot"><strong>Screenshot placeholder</strong>Add a screenshot of the course outline or a completed knowledge check here.</div>
   </section>
-
-  <!-- COURSE 2: COMPLIANCE & SAFETY -->
-  <section class="course-section" id="compliance">
-    <div class="course-header">
-      <div class="course-badge badge-green">🛡️</div>
-      <div>
-        <div class="course-title">Brightloop Compliance &amp; Safety Training</div>
-        <div class="course-focus">Visual-first design and assessment variety, reflecting how real compliance training blends reference material with varied testing formats.</div>
+  <!-- eLEARNING -->
+  <section class="section" id="elearning">
+    <div class="section-header">
+      <h2 class="section-title">eLearning Modules</h2>
+      <span class="section-count">3 modules · Articulate 360</span>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-top">
+          <div class="card-badge badge-blue">🚀</div>
+          <div class="card-meta">
+            <div class="card-title">Mission to Space</div>
+            <div class="card-type">Articulate 360 Rise &nbsp;·&nbsp; Interactive eLearning Module</div>
+          </div>
+        </div>
+        <p class="card-desc">A science-based eLearning module built in Articulate 360 Rise exploring space exploration concepts. Designed for learner engagement through interactive knowledge checks, embedded media, and scaffolded content delivery. Built to be self-paced and accessible across devices.</p>
+        <div class="card-tags">
+          <span class="tag">Articulate 360 Rise</span>
+          <span class="tag">Instructional design</span>
+          <span class="tag">Science content</span>
+          <span class="tag">Self-paced learning</span>
+          <span class="tag">Interactive knowledge checks</span>
+        </div>
+        <div class="card-links">
+          <a class="card-link" href="https://share.articulate.com/rXNUKNgTj2o1WfPWhs4A0" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            View module
+          </a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-badge badge-green">📖</div>
+          <div class="card-meta">
+            <div class="card-title">Sentence Deconstruction Routine</div>
+            <div class="card-type">Articulate 360 Storyline &nbsp;·&nbsp; Workforce Enablement Module</div>
+          </div>
+        </div>
+        <p class="card-desc">A workforce enablement module designed to help practitioners independently implement a targeted English Language Development instructional routine between live coaching sessions. Built after identifying an organizational gap through observational research — confirmed by cross-functional leadership. Designed to drive sustained adoption, not just awareness.</p>
+        <div class="card-tags">
+          <span class="tag">Articulate 360 Storyline</span>
+          <span class="tag">Workforce enablement</span>
+          <span class="tag">ELD practices</span>
+          <span class="tag">Change adoption</span>
+          <span class="tag">Job aid design</span>
+          <span class="tag">Performance support</span>
+        </div>
+        <div class="card-links">
+          <a class="card-link" href="https://share.articulate.com/W2bsLkEflOEEufW2XZ4M0" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            View module
+          </a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-badge badge-amber">🤖</div>
+          <div class="card-meta">
+            <div class="card-title">AI in the Workplace: Verify Before You Trust</div>
+            <div class="card-type">Articulate 360 Rise &nbsp;·&nbsp; Responsible AI Adoption</div>
+          </div>
+        </div>
+        <p class="card-desc">A responsible AI adoption course built before anyone asked for it — because organizations need AI judgment as much as AI fluency. Covers verification practices, recognizing hallucinations, and building critical evaluation habits for AI-assisted work. Self-taught Articulate 360 Rise using Claude to build this module, closing the technical gap in real time with zero vendor spend.</p>
+        <div class="card-tags">
+          <span class="tag">Articulate 360 Rise</span>
+          <span class="tag">AI adoption</span>
+          <span class="tag">Responsible AI</span>
+          <span class="tag">Change enablement</span>
+          <span class="tag">AI-native design</span>
+          <span class="tag">Self-directed learning</span>
+        </div>
+        <div class="card-links">
+          <a class="card-link" href="https://share.articulate.com/-R8nK1rWOn59STC0va3eU" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            View module
+          </a>
+        </div>
       </div>
     </div>
-
-    <h3 class="subhead">Structure</h3>
-    <ul class="structure-list">
-      <li>Why This Training Matters (intro and rationale)</li>
-      <li>Workplace Safety Basics — includes a custom 4-panel safety infographic</li>
-      <li>Data Privacy &amp; Security Compliance — includes a custom data-flow/access diagram and GDPR basics</li>
-      <li>Reporting Incidents &amp; Concerns — includes a custom 4-step process diagram</li>
-      <li>Compliance Knowledge Check — mixed formats: ordering, fill-the-gaps, match the pairs, multiple choice</li>
-    </ul>
-
-    <div class="notable-box"><strong>Notable:</strong> Three original custom-designed visuals; validated with a live third-party learner test confirming all question formats scored correctly.</div>
-
-    <h3 class="subhead">Design rationale</h3>
-    <p class="rationale">Compliance training often lives or dies on whether people actually engage with the reference material, so this course leans on custom visuals — a 4-panel safety infographic, a data-flow/access diagram, and a 4-step incident-reporting diagram — instead of dense paragraphs. Pairing that with four distinct question formats mirrors how real compliance testing varies format to check different types of knowledge: sequence (ordering), recall (fill-the-gaps), association (match-the-pairs), and applied judgment (multiple choice).</p>
-
-    <div class="placeholder-shot"><strong>Screenshot placeholder</strong>Add the safety infographic, data-flow diagram, or incident-reporting flow here.</div>
   </section>
-
-  <!-- COURSE 3: SALES & PRODUCT -->
-  <section class="course-section" id="sales">
-    <div class="course-header">
-      <div class="course-badge badge-amber">💼</div>
-      <div>
-        <div class="course-title">Brightloop Sales &amp; Product Training</div>
-        <div class="course-focus">Applied practice over passive reading — introduces a graded-by-manager Assignment and a role-play script alongside a quick-reference visual.</div>
+  <!-- LMS -->
+  <section class="section" id="lms">
+    <div class="section-header">
+      <h2 class="section-title">TalentLMS Courses</h2>
+      <span class="section-count">4 courses · 24 content units · TalentLMS</span>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-top">
+          <div class="card-badge badge-teal">🎓</div>
+          <div class="card-meta">
+            <div class="card-title">Brightloop L&amp;D Portfolio: 4-Course TalentLMS Build</div>
+            <div class="card-type">TalentLMS &nbsp;·&nbsp; Onboarding, Compliance &amp; Safety, Sales &amp; Product, Leadership Development</div>
+          </div>
+        </div>
+        <p class="card-desc">Designed and built four distinct courses inside TalentLMS for a fictional company (Brightloop), each demonstrating a different set of platform features and instructional design approaches — sequential onboarding, visual-first compliance training, applied sales practice with an instructor-graded assignment, and a sectioned leadership program with reflective surveys, branching scenarios, and live instructor-led coaching.</p>
+        <div class="card-tags">
+          <span class="tag">Course &amp; category architecture</span>
+          <span class="tag">Custom visual design</span>
+          <span class="tag">Branching scenarios</span>
+          <span class="tag">SBI feedback framework</span>
+          <span class="tag">Instructor-graded assignments</span>
+          <span class="tag">Portal branding &amp; administration</span>
+        </div>
+        <div class="card-links">
+          <a class="card-link" href="https://worviss.talentlms.com/plus/catalog" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            View course catalog
+          </a>
+          <a class="card-link" href="brightloop-lms-portfolio.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Read the case study
+          </a>
+        </div>
+        <p style="font-size:12px; color:var(--text-light); margin-top:10px;">Demo login to explore course content: <code style="background:var(--cream-dark); padding:2px 6px; border-radius:4px; color:var(--navy);">DemoUser</code> / <code style="background:var(--cream-dark); padding:2px 6px; border-radius:4px; color:var(--navy);">DemoUser321</code></p>
       </div>
     </div>
-
-    <h3 class="subhead">Structure</h3>
-    <ul class="structure-list">
-      <li>Meet the Product (features, tiers, target customers)</li>
-      <li>Understanding Your Customer — 3 buyer personas with pain points and messaging</li>
-      <li>Objection Handling — includes a custom 5-objection quick-reference card and a full role-play script</li>
-      <li>Pricing &amp; Packaging (tiers, discount approval thresholds, escalation guidance)</li>
-      <li>Objection-Handling Practice — written Assignment, reviewed and accepted by instructor</li>
-      <li>Sales Knowledge Check — mixed formats: multiple choice, fill-the-gaps, ordering, match the pairs</li>
-    </ul>
-
-    <div class="notable-box"><strong>Notable:</strong> First use of the Assignment content type, configured for text-only submission with instructor review as the completion gate.</div>
-
-    <h3 class="subhead">Design rationale</h3>
-    <p class="rationale">Sales training fails when it's all product facts and no practice, so this course pairs reference material — buyer personas and a 5-objection quick-reference card — with a full role-play script and a written, instructor-graded Assignment as the completion gate. Requiring an actual submission that a manager reviews and accepts, rather than a passive click-through, mirrors how sales enablement is actually graded in the field.</p>
-
-    <div class="placeholder-shot"><strong>Screenshot placeholder</strong>Add the objection quick-reference card or a sample Assignment submission here.</div>
   </section>
-
-  <!-- COURSE 4: LEADERSHIP -->
-  <section class="course-section" id="leadership">
-    <div class="course-header">
-      <div class="course-badge badge-purple">🧭</div>
-      <div>
-        <div class="course-title">Brightloop Leadership &amp; People Management Essentials</div>
-        <div class="course-focus">The most structurally advanced course — organized into four formal Sections and using content types not seen elsewhere in the portfolio.</div>
+  <!-- INTERACTIVE -->
+  <section class="section" id="interactive">
+    <div class="section-header">
+      <h2 class="section-title">Interactive Digital Learning</h2>
+      <span class="section-count">2 experiences · Google Slides + Stop Animation</span>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-top">
+          <div class="card-badge badge-purple">🏛️</div>
+          <div class="card-meta">
+            <div class="card-title">Native American Museum</div>
+            <div class="card-type">Interactive Google Slides &nbsp;·&nbsp; Student-produced digital exhibition</div>
+          </div>
+        </div>
+        <p class="card-desc">A fully interactive digital museum designed during COVID when in-person events were impossible. Students researched Native American cultures across six regions — Plains, Southwest, Eastern Woodlands, Pacific Northwest, California, and Ohlone — exploring food, homes, religion, clothing, tools, and climate. Each exhibit features clickable artifacts linked to student-produced videos, written research paragraphs, and original artwork. Designed for a public audience of families and community members, with every student having a visible role and voice in the final product.</p>
+        <div class="card-tags">
+          <span class="tag">Interactive navigation</span>
+          <span class="tag">Embedded video</span>
+          <span class="tag">Project-based learning</span>
+          <span class="tag">Public audience design</span>
+          <span class="tag">Google Workspace</span>
+          <span class="tag">Multimedia production</span>
+          <span class="tag">ELL learner design</span>
+        </div>
+        <div class="card-links">
+          <a class="card-link" href="https://docs.google.com/presentation/d/e/2PACX-1vTCeaKrXoCFZdXkpMPqO5bEzIqwQQfAM71YKeX7gnHRNhFBg7E_QFEBshCE1XEmF8PXrYMqURVSDPuU/pub?start=false&loop=false&delayms=60000" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            View museum
+          </a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-badge badge-teal">🦁</div>
+          <div class="card-meta">
+            <div class="card-title">Connect Zoo — Stop Animation</div>
+            <div class="card-type">Stop animation &nbsp;·&nbsp; Interactive Google Slides &nbsp;·&nbsp; Project-based learning</div>
+          </div>
+        </div>
+        <p class="card-desc">A project-based learning unit anchored by the driving question: "How can we create a sustainable animal enclosure that meets the needs of our animal?" Students investigated whether animals belong in zoos through field research at Fitzgerald Marine Reserve tide pools and the Oakland Zoo — observing the evolution of animal habitats from metal cages to modern enclosures. Each student selected an animal, conducted research, designed a habitat, and produced a stop animation film showing their animal exploring it. Demonstrates video literacy principles including shot language, visual hierarchy, and narrative structure taught and applied in a real production context.</p>
+        <div class="card-tags">
+          <span class="tag">Stop animation</span>
+          <span class="tag">Video production</span>
+          <span class="tag">Shot language</span>
+          <span class="tag">Visual hierarchy</span>
+          <span class="tag">Project-based learning</span>
+          <span class="tag">Field research</span>
+          <span class="tag">Inquiry-based design</span>
+        </div>
+        <div class="card-links">
+          <a class="card-link" href="https://docs.google.com/presentation/d/e/2PACX-1vStduwPVxgeKkgLucZ3aUhlSjthA5eOWCKk1p7_B0zGJa-apXx6Uvp2OgVeI8tMLo8ze-CeCjdU_r5d/pub?start=false&loop=false&delayms=3000" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            View project
+          </a>
+        </div>
       </div>
     </div>
-
-    <h3 class="subhead">Structure (organized into 4 Sections)</h3>
-    <ul class="structure-list">
-      <li><strong>Section 1 — Knowing Yourself as a Leader:</strong> Your Leadership Style (text); Self-Awareness Reflection (Survey — multiple choice, Likert scale, free text; no right/wrong answers)</li>
-      <li><strong>Section 2 — Core People Skills:</strong> Giving Effective Feedback (SBI framework + branching "what would you do" scenario); Delegation Done Right</li>
-      <li><strong>Section 3 — Handling Hard Moments:</strong> Navigating Difficult Conversations (branching scenario); 1:1 Coaching Session (live, scheduled Instructor-led Training)</li>
-      <li><strong>Section 4 — Knowledge Check:</strong> 5 scenario-based multiple choice questions testing judgment, not recall</li>
-    </ul>
-
-    <div class="notable-box"><strong>Notable:</strong> Only course in the portfolio using Sections, Survey, and Instructor-led Training — deliberately built to round out demonstrated feature coverage.</div>
-
-    <h3 class="subhead">Design rationale</h3>
-    <p class="rationale">Leadership development is the hardest of the four topics to teach through static content, so this course is the most structurally ambitious: a no-right-answer reflective Survey for self-awareness, the SBI (Situation-Behavior-Impact) feedback framework, two branching "what would you do" scenarios, and a live, scheduled 1:1 coaching session. Ending on scenario-based judgment questions rather than recall questions reflects that leadership assessment should test decision-making, not memorization.</p>
-
-    <div class="placeholder-shot"><strong>Screenshot placeholder</strong>Add a Section view, the branching scenario, or the Survey unit here.</div>
   </section>
-
-  <section id="skills">
-    <h3 class="subhead" style="margin-top:0;">Skills Demonstrated</h3>
-    <table class="skills-table">
-      <tr><th>Area</th><th>Details</th></tr>
-      <tr><td>Instructional design</td><td>Learning objectives, module sequencing, scenario-based learning, SBI feedback framework, branching "what would you do" exercises</td></tr>
-      <tr><td>Assessment design</td><td>6 distinct question formats across 3 quizzes; passing thresholds; retake logic; instructor-graded assignments</td></tr>
-      <tr><td>Content variety</td><td>Text, custom visual design, reflective surveys, live instructor-led sessions — matched to what each topic actually needed</td></tr>
-      <tr><td>LMS administration</td><td>Course/category setup, portal branding, user management, enrollment, completion rules, certificates, reporting</td></tr>
-      <tr><td>Visual/graphic design</td><td>4 custom-built infographics and diagrams, plus a full portal brand identity (logo, color palette)</td></tr>
-      <tr><td>QA / validation</td><td>Every course tested end-to-end with a live learner account before being considered complete</td></tr>
-    </table>
+  <!-- FILM -->
+  <section class="section" id="film">
+    <div class="section-header">
+      <h2 class="section-title">Film Collaboration</h2>
+      <span class="section-count">2 films · MidPen Media Center, April 2025</span>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-top">
+          <div class="card-badge badge-blue">🎬</div>
+          <div class="card-meta">
+            <div class="card-title">The Story of Princess Gia &amp; Taco Bell Productions</div>
+            <div class="card-type">Professional film collaboration &nbsp;·&nbsp; MidPen Media Center, Bay Area</div>
+          </div>
+        </div>
+        <p class="card-desc">Two student-produced films created in partnership with MidPen Media Center — a professional Bay Area film studio. Designed and facilitated a video production program teaching shot language, visual hierarchy, and narrative structure. Taco Bell Productions was produced by newcomer students, many of whom were English Language Learners, demonstrating that professional-quality media production is achievable across all learner profiles when the design scaffolds for the most constrained learner first.</p>
+        <div class="card-tags">
+          <span class="tag">Professional film production</span>
+          <span class="tag">Shot language</span>
+          <span class="tag">Visual hierarchy</span>
+          <span class="tag">Narrative structure</span>
+          <span class="tag">ELL learner design</span>
+          <span class="tag">MidPen Media Center</span>
+          <span class="tag">Video literacy</span>
+        </div>
+        <div class="card-links">
+          <a class="card-link" href="https://drive.google.com/file/d/1Npipg_wTcVFu4MPJQwAIAhLnQaj5V8Im/view?usp=sharing" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            The Story of Princess Gia
+          </a>
+          <a class="card-link" href="https://drive.google.com/file/d/1Xw9Lye6TrfOV5JwH9PzEUY3g1zdFYMSM/view?usp=sharing" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Taco Bell Productions
+          </a>
+        </div>
+      </div>
+    </div>
   </section>
-
+  <!-- TOOLS -->
+  <section class="section" id="tools">
+    <div class="section-header">
+      <h2 class="section-title">Tools &amp; Platforms</h2>
+    </div>
+    <div class="tools-grid">
+      <div class="tool-item"><div class="tool-dot" style="background:#c8922a"></div>Claude</div>
+      <div class="tool-item"><div class="tool-dot" style="background:#10a37f"></div>ChatGPT</div>
+      <div class="tool-item"><div class="tool-dot" style="background:#4285f4"></div>Gemini</div>
+      <div class="tool-item"><div class="tool-dot" style="background:#7c5cbf"></div>Wayground AI</div>
+      <div class="tool-item"><div class="tool-dot" style="background:#00c4cc"></div>Canva AI</div>
+      <div class="tool-item"><div class="tool-dot" style="background:#e8602c"></div>Articulate 360 Rise</div>
+      <div class="tool-item"><div class="tool-dot" style="background:#e8602c"></div>Articulate Storyline</div>
+      <div class="tool-item"><div class="tool-dot" style="background:#4285f4"></div>Google Workspace</div>
+      <div class="tool-item"><div class="tool-dot" style="background:#0078d4"></div>Microsoft Office</div>
+      <div class="tool-item"><div class="tool-dot" style="background:#ff5c35"></div>MasteryConnect</div>
+      <div class="tool-item"><div class="tool-dot" style="background:#1a2744"></div>Otus</div>
+      <div class="tool-item"><div class="tool-dot" style="background:#ff4800"></div>Loom</div>
+      <div class="tool-item"><div class="tool-dot" style="background:#000000"></div>Notion</div>
+      <div class="tool-item"><div class="tool-dot" style="background:#2d8cff"></div>Zoom</div>
+    </div>
+  </section>
 </main>
-
 <footer>
-  <p>Windy Orviss &nbsp;·&nbsp; <a href="mailto:worviss@gmail.com">worviss@gmail.com</a> &nbsp;·&nbsp; <a href="index.html">Back to portfolio</a></p>
+  <p>Windy Orviss &nbsp;·&nbsp; <a href="mailto:worviss@gmail.com">worviss@gmail.com</a> &nbsp;·&nbsp; (805) 570-7350 &nbsp;·&nbsp; Redwood City, CA</p>
 </footer>
-
 </body>
 </html>
